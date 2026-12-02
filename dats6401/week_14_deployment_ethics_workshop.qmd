@@ -98,7 +98,7 @@ If you plan to try Option 2, also have:
 
 ---
 
-{{< include _live_app_embed.qmd >}}
+{{< include _live_app_week14.qmd >}}
 
 ## 💻 Notebook / App Snippets
 

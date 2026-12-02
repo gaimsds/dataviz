@@ -1,0 +1,25 @@
+::: {.callout-tip title="Live app — the Week 14 demo, deployed"}
+This is Option 2 working: the Streamlit client below runs on Streamlit
+Community Cloud, and each prediction is a request to a FastAPI server on a free
+Render instance. The app holds no model.
+
+- **Move a slider.** The bars change because the server answered again.
+- **Set the measurements to 6.0, 2.7, 5.0, 1.7.** The app says the answer is
+  close: virginica 53%, versicolor 47%.
+- **If you see a spinner first,** the server was asleep. A free Render service
+  sleeps after 15 minutes without requests, and in our test it took 42 seconds
+  to wake.
+
+Source: [`deploy_demo/`](https://github.com/gaimsds/dataviz/tree/main/dats6401/weekly/week14/deploy_demo),
+with the Week 12 server copied into its `server/` folder. Community Cloud apps
+also sleep when idle, so the first load after a quiet spell can show a wake-up
+button.
+:::
+
+```{=html}
+<iframe
+  src="https://dats6401-deploy-test-ezlc5ern4eijpgexmqrf8e.streamlit.app/?embed=true"
+  width="100%" height="640" style="border:1px solid #ddd; border-radius:8px;"
+  loading="lazy">
+</iframe>
+```
