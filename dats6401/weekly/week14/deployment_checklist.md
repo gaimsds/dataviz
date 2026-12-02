@@ -31,9 +31,10 @@ repository and the running app, not from memory.
 - [ ] No meaning is carried by color alone; every control and axis has a label
 
 ## Option 2 only (optional): deployed
+- [ ] `render.yaml` is at the top of the repository
 - [ ] `/health` answers at the public address
 - [ ] The start command uses `--host 0.0.0.0` and `--port $PORT`
-- [ ] `PYTHON_VERSION` is set on the host to the version you developed with
+- [ ] `PYTHON_VERSION` in `render.yaml` is the version you developed with
 - [ ] `API_URL` is set in the Streamlit app's Secrets
 - [ ] The first request waits for a sleeping server and tells the user why
 - [ ] The app link opens in a private browser window

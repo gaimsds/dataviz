@@ -197,9 +197,11 @@ and a Streamlit client. The files are in <code>deploy_demo/</code>. Part
 <ol type="1">
 <li>Put <code>deploy_demo/</code> in a GitHub repository of its own,
 with the three Week 12 files copied into <code>server/</code> as
-<code>server/README.md</code> describes.</li>
+<code>server/README.md</code> describes. <code>render.yaml</code> stays
+at the top of the repository.</li>
 <li>Deploy both pieces once, so that accounts, permissions and build
-times are known. Then delete the Streamlit app, so that step can be done
+times are known: on Render choose New, then Blueprint, and pick the
+repository. Then delete the Streamlit app, so that step can be done
 live. Keep the Render service.</li>
 <li>Ten minutes before class, open the server's <code>/health</code>
 address. A free Render service sleeps after 15 minutes without requests,
@@ -222,11 +224,13 @@ on Render</h2>
 <ol type="1">
 <li>Show the repository: two folders, two <code>requirements.txt</code>
 files, no <code>model.joblib</code>.</li>
-<li>In the Render dashboard, open the service settings and read the five
-values aloud: Root Directory <code>server</code>, the build command that
-runs <code>train_model.py</code>, the start command, Instance Type Free,
-and the <code>PYTHON_VERSION</code> environment variable. They match
-<code>render.yaml</code>.</li>
+<li>Open <code>render.yaml</code> and read it aloud: the root directory
+<code>server</code>, the build command that runs
+<code>train_model.py</code>, the start command, the free plan, and
+<code>PYTHON_VERSION</code>. Then show New, then Blueprint, in the
+Render dashboard, and the screen that lists the one web service the file
+creates. Do not deploy again; open the service that is already
+live.</li>
 <li>Point at <code>--host 0.0.0.0</code> and <code>--port $PORT</code>.
 Ask what happens with the Week 12 command unchanged. (The server starts
 and answers nobody.)</li>

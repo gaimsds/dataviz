@@ -22,23 +22,27 @@ Then open <http://127.0.0.1:8000/docs>.
 
 ## Run it on Render
 
-Create a **Web Service** from your GitHub repository and set:
+Render reads the server's settings from `render.yaml`, one folder up, at the top
+of the repository:
 
-| Setting | Value |
-|---|---|
-| Root Directory | `server` |
-| Build Command | `pip install -r requirements.txt && python train_model.py` |
-| Start Command | `uvicorn server:app --host 0.0.0.0 --port $PORT` |
-| Instance Type | Free |
-| Environment Variable | `PYTHON_VERSION` = `3.12.11` |
+```yaml
+services:
+  - type: web
+    name: my-model-server
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+```
 
-Set `PYTHON_VERSION` to the Python you developed with (`python --version`),
-written in full. Without it Render uses its newest Python, which the pinned
-packages may not support.
-
-The `render.yaml` one folder up holds the same settings. With it in the
-repository you can choose **New → Blueprint** on Render, pick the repository,
-and skip the form.
+Change `name`, and set `PYTHON_VERSION` to the Python you developed with
+(`python --version`), written in full. Without it Render uses its newest
+Python, which the pinned packages may not support.
 
 Two parts of the start command matter:
 
@@ -47,8 +51,26 @@ Two parts of the start command matter:
 - `--port $PORT` uses the port the host assigns. The host decides it, so the
   number cannot be written into the command.
 
-When the build finishes, Render shows the public address. Check it by opening
-`https://your-server-name.onrender.com/health`.
+Then:
 
-A free service sleeps after 15 minutes without requests and takes about a
-minute to wake. The client in `../client` waits for it.
+1. Push the repository to GitHub. It can be private.
+2. Sign in at `render.com` with your GitHub account, and give Render access to
+   the repository when it asks.
+3. Choose **New**, then **Blueprint**, and pick the repository.
+4. Type a Blueprint Name. Leave the branch as `main` and the path as
+   `render.yaml`. The page should list one web service to create.
+5. Click **Deploy Blueprint**. Render installs the packages, runs
+   `train_model.py`, and starts the server. This takes a few minutes.
+6. When the status shows **Live**, open
+   `https://your-server-name.onrender.com/health`.
+
+If the build fails, read the last lines of the log. The usual causes are a
+package missing from `requirements.txt` and a `PYTHON_VERSION` that does not
+match the one you developed with.
+
+A free service sleeps after 15 minutes without requests. In our test the first
+request after that took 42 seconds. The client in `../client` waits for it.
+
+Without a `render.yaml`, you can choose **New**, then **Web Service**, and type
+the same values into the form: Root Directory, Build Command, Start Command,
+Instance Type, and the `PYTHON_VERSION` environment variable.

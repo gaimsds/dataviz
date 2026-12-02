@@ -125,7 +125,7 @@ Use this in both options. With no setting, the app uses the local server, which 
 
 ### Waiting for a server that is asleep (Option 2)
 
-A free Render service sleeps after 15 minutes without requests and takes about a minute to wake. The 5-second timeout from Week 13 would report a working server as down.
+A free Render service sleeps after 15 minutes without requests. In our test, the first request after that took 42 seconds. The 5-second timeout from Week 13 would report a working server as down.
 
 ```python
 @st.cache_data(ttl=300, show_spinner=False)
@@ -146,20 +146,34 @@ except requests.RequestException:
 
 The `except` branch is needed in Option 1 too: if the client is started before the server, the user should see one sentence and no traceback.
 
-### The server's start command on a host (Option 2)
+### The server on Render (Option 2)
 
-```bash
-# Build Command
-pip install -r requirements.txt && python train_model.py
+Render reads the server's settings from a `render.yaml` file at the top of the repository. The demo folder has one to copy.
 
-# Start Command
-uvicorn server:app --host 0.0.0.0 --port $PORT
-
-# Environment Variable
-PYTHON_VERSION = 3.12.11
+```yaml
+services:
+  - type: web
+    name: my-model-server
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
 ```
 
-The model is trained on the host, by the pinned scikit-learn that will load it, so `model.joblib` is never committed. `--host 0.0.0.0` accepts requests from other machines, and `$PORT` is the port the host assigns. `PYTHON_VERSION` is the Python you developed with, written in full; without it Render uses its newest Python, which your pinned packages may not support. The demo folder also has a `render.yaml` that sets all of this, so Render can create the service from **New → Blueprint**.
+The model is trained on the host, by the pinned scikit-learn that will load it, so `model.joblib` is never committed. `--host 0.0.0.0` accepts requests from other machines, and `$PORT` is the port the host assigns. `PYTHON_VERSION` is the Python you developed with, written in full; without it Render uses its newest Python, which your pinned packages may not support.
+
+1. Add `render.yaml` to the top of your repository. Change `name`, and set `PYTHON_VERSION` to your own version.
+2. Push the repository to GitHub. It can be private.
+3. Sign in at `render.com` with your GitHub account, and give Render access to the repository.
+4. Choose **New**, then **Blueprint**, and pick the repository.
+5. Type a Blueprint Name. Leave the branch as `main` and the path as `render.yaml`.
+6. Click **Deploy Blueprint** and wait a few minutes for the status to show **Live**.
+7. Open `https://your-server.onrender.com/health`. If it answers, copy the address: it is the `API_URL` the client needs.
 
 ### Data by a path relative to the code
 

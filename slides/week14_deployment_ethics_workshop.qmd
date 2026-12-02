@@ -203,16 +203,23 @@ it will not work at all, so train a smaller model before you try Option 2.
 
 ## Option 2: the server's home {.smaller}
 
-On Render, create a **Web Service** from your repository and fill in five
-settings.
+Render reads the server's settings from a file named `render.yaml`, at the top
+of your repository. The demo folder has one to copy.
 
-| Setting | Value |
-|---|---|
-| Root Directory | `server` |
-| Build Command | `pip install -r requirements.txt && python train_model.py` |
-| Start Command | `uvicorn server:app --host 0.0.0.0 --port $PORT` |
-| Instance Type | Free |
-| Environment Variable | `PYTHON_VERSION` = `3.12.11` |
+```yaml
+services:
+  - type: web
+    name: my-model-server
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+```
 
 - `--host 0.0.0.0` accepts requests from other machines. The default,
   `127.0.0.1`, accepts only requests that start on the same machine, so the
@@ -222,8 +229,27 @@ settings.
   written in full. Without it Render uses its newest Python, which your pinned
   packages may not support.
 
-When the build finishes, open `https://your-server.onrender.com/health`. If it
-answers, the server is deployed.
+## Option 2: Render, step by step {.smaller}
+
+1. **Add `render.yaml` to the top of your repository.** Change `name`, and set
+   `PYTHON_VERSION` to your own version.
+2. **Push the repository to GitHub.** It can be private.
+3. **Sign in at `render.com` with your GitHub account**, and give Render access
+   to that repository when it asks.
+4. **Choose New, then Blueprint**, and pick the repository.
+5. **Type a Blueprint Name.** Any name works. Leave the branch as `main` and the
+   path as `render.yaml`. The page should list one web service to create.
+6. **Click Deploy Blueprint.** Render installs the packages, runs
+   `train_model.py`, and starts the server. This takes a few minutes.
+7. **Wait for the status to show Live.** The page shows your address, which ends
+   in `.onrender.com`.
+8. **Open `https://your-server.onrender.com/health`** in a browser. If it
+   answers, the server works. `/docs` works here too.
+9. **Copy the address.** It is the `API_URL` your client needs.
+
+If the build fails, read the last lines of the log. The usual causes are a
+package missing from `requirements.txt` and a `PYTHON_VERSION` that does not
+match the one you developed with.
 
 ## Option 2: the client's home {.smaller}
 
@@ -277,9 +303,10 @@ one setting and no code.
 | Streamlit Community Cloud | 12 hours with no visitors | when someone opens the app |
 | Render free web service | 15 minutes with no requests | on the next request, in about a minute |
 
-The server is the one that matters. Your Week 13 client gave the server 5
-seconds to answer. A sleeping server needs about 60, so the first visitor of
-the day gets an error from an app that is working correctly.
+The server is the one that matters. In our test, a server that had been idle
+for 17 minutes took 42 seconds to answer its first request and 0.2 seconds for
+the next. Your Week 13 client gave the server 5 seconds, so the first visitor
+after a quiet spell gets an error from an app that is working correctly.
 
 Two things follow.
 

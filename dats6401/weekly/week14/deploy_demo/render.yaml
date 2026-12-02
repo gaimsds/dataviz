@@ -2,7 +2,7 @@
 # In the Render dashboard choose New > Blueprint and pick this repository.
 services:
   - type: web
-    name: dats6401-iris-server
+    name: my-model-server
     runtime: python
     plan: free
     rootDir: server

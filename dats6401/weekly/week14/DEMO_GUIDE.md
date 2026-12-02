@@ -8,10 +8,12 @@ students.
 ## Before class
 
 1. Put `deploy_demo/` in a GitHub repository of its own, with the three Week 12
-   files copied into `server/` as `server/README.md` describes.
+   files copied into `server/` as `server/README.md` describes. `render.yaml`
+   stays at the top of the repository.
 2. Deploy both pieces once, so that accounts, permissions and build times are
-   known. Then delete the Streamlit app, so that step can be done live. Keep
-   the Render service.
+   known: on Render choose New, then Blueprint, and pick the repository. Then
+   delete the Streamlit app, so that step can be done live. Keep the Render
+   service.
 3. Ten minutes before class, open the server's `/health` address. A free
    Render service sleeps after 15 minutes without requests, so it will be
    asleep again by Part 2. That is intended.
@@ -29,10 +31,11 @@ students.
 
 1. Show the repository: two folders, two `requirements.txt` files, no
    `model.joblib`.
-2. In the Render dashboard, open the service settings and read the five values
-   aloud: Root Directory `server`, the build command that runs
-   `train_model.py`, the start command, Instance Type Free, and the
-   `PYTHON_VERSION` environment variable. They match `render.yaml`.
+2. Open `render.yaml` and read it aloud: the root directory `server`, the build
+   command that runs `train_model.py`, the start command, the free plan, and
+   `PYTHON_VERSION`. Then show New, then Blueprint, in the Render dashboard, and
+   the screen that lists the one web service the file creates. Do not deploy
+   again; open the service that is already live.
 3. Point at `--host 0.0.0.0` and `--port $PORT`. Ask what happens with the
    Week 12 command unchanged. (The server starts and answers nobody.)
 4. Open `https://<server>.onrender.com/health`, then `/docs`. Make one
