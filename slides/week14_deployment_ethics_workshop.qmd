@@ -165,7 +165,7 @@ pandas==2.3.2
 
 ```text
 # client/requirements.txt
-streamlit==1.51.0
+streamlit==1.52.2
 requests==2.32.5
 pandas==2.3.3
 altair==5.5.0
@@ -257,7 +257,8 @@ On Streamlit Community Cloud, at `share.streamlit.io`:
 
 1. Choose **Create app** and pick your repository and branch.
 2. Set the main file path to `client/app.py`.
-3. Open **Advanced settings** and paste one line into **Secrets**:
+3. Open **Advanced settings**. Choose the **Python version** you developed with,
+   and paste one line into **Secrets**:
 
 ```toml
 API_URL = "https://your-server.onrender.com"
@@ -269,9 +270,10 @@ The first build takes a few minutes, because Community Cloud installs the
 `requirements.txt` beside the app file. **Manage app**, at the bottom right,
 opens the build log.
 
-A build that never finishes usually means a pinned package has no ready-made
-version for the Cloud's Python. Our test app stuck on `pandas==2.3.2` and built
-at once with `pandas==2.3.3`. Pin a newer release of that package.
+A build that fails or never finishes usually means the Cloud's Python is newer
+than your pinned packages support. Our test failed with "Failed building wheel
+for pyarrow" under `streamlit==1.51.0` and built with `streamlit==1.52.2`. Pin
+a newer release, or create the app again with your own Python version.
 
 Every later `git push` redeploys the app. You change the code on your laptop,
 push, and the public app updates within a minute or two.
