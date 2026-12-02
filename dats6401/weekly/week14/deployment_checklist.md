@@ -1,24 +1,44 @@
-# Final Project Deployment Checklist (DATS 6401)
+# Final Project Checklist (DATS 6401)
 
-## Repo & reproducibility
-- [ ] `requirements.txt` pins all dependencies — BOTH pieces (client + server)
-- [ ] `train_model.py` regenerates the model; no cross-version pickle committed
-- [ ] README: how to run locally (exact commands), how to test, deployed URLs
-- [ ] No secrets, keys, or tokens anywhere in the repo history
+Due December 15. Option 1 (required): the project runs locally from a fresh
+clone. Option 2 (optional): it is also deployed. Check each line against the
+repository and the running app, not from memory.
+
+## Repository
+- [ ] The client and the server are in separate folders, each with a `requirements.txt` that pins versions
+- [ ] All data the app reads is in the repository, or a script in the repository fetches it
+- [ ] No file is over 100 MB
+- [ ] `train_model.py` rebuilds the model; `model.joblib` is not committed
+- [ ] No keys, passwords or tokens anywhere in the repository or its history
+- [ ] The README has six sections: what it does, where it runs, what is in the repository, how to run it locally, limits, AI use
+- [ ] The README commands work in a fresh clone, typed exactly as written
 
 ## Server
-- [ ] `/health` responds 200 on the deployed URL
-- [ ] `/predict` validates input (bad request -> 422 with a useful message)
-- [ ] `/model-info` reports model type, features, training date
-- [ ] Model + scalers load ONCE at startup, not per request
+- [ ] The server starts from the README commands and `/health` answers
+- [ ] `/predict` rejects a bad request with a 422 and a useful message
+- [ ] The model loads once at startup, not on every request
 
 ## Client
-- [ ] `API_URL` read from `st.secrets` / env var, with a localhost fallback — never hard-coded
-- [ ] Server down -> `st.error` + the app survives (no traceback)
-- [ ] Expensive loads cached; nothing slow inside the widget path
-- [ ] Uncertainty shown honestly (full distribution where it matters)
+- [ ] The server address comes from `API_URL` (environment variable or Streamlit secrets), with a local fallback
+- [ ] With the server off, the app shows a message and no traceback
+- [ ] Files and slow results are cached; nothing slow runs on every widget change
 
-## Honesty & accessibility (the Week 14 lenses)
-- [ ] Axes honest or flagged; smoothing/classification disclosed
-- [ ] Colorblind-safe palette; no meaning carried by color alone
-- [ ] Captions/alt text on figures; model limitations stated where users see them
+## Honesty and accessibility
+- [ ] Axes start where a reader would expect, or the chart says where they start
+- [ ] Any default filter, smoothing or classification is stated on the page
+- [ ] The app shows how sure the model is, and says so in words when the answer is close
+- [ ] The model's limits are stated on the page the user sees
+- [ ] No meaning is carried by color alone; every control and axis has a label
+
+## Option 2 only (optional): deployed
+- [ ] `/health` answers at the public address
+- [ ] The start command uses `--host 0.0.0.0` and `--port $PORT`
+- [ ] `PYTHON_VERSION` is set on the host to the version you developed with
+- [ ] `API_URL` is set in the Streamlit app's Secrets
+- [ ] The first request waits for a sleeping server and tells the user why
+- [ ] The app link opens in a private browser window
+
+## Submission
+- [ ] The repository link opens in a private browser window
+- [ ] The slides (about 10) cover how well the model works, where it fails, and its limits
+- [ ] The video shows the app in use and no code

@@ -2,18 +2,24 @@
 
 Presenter: ______________   Reviewer: ______________
 
-Watch the 2-3 minute demo, then write BEFORE discussing:
+Watch the 2 to 3 minute demo. Write all three before anyone speaks.
 
 ## 1 thing that works
-(be specific — "the rate map's Jenks classes match the data's gap", not "nice map")
+Be specific: "the heading says the answer is close when it is", not "nice app".
 
-## 1 thing that's unclear
-(where did you lose the thread, or what couldn't you decode in 10 seconds?)
+## 1 thing that is unclear
+Where did you lose the thread, or what could you not read within ten seconds?
 
 ## 1 concrete suggestion
-(actionable before the deadline — small > grand)
+Something the presenter can do before December 15. Small is better than grand.
 
-## Lens check (circle any that need attention)
-ACCURACY/HONESTY   ·   CLARITY/FOCUS   ·   CLIENT-SERVER LOOP   ·   ACCESSIBILITY
+## Lenses (circle any that need attention)
+HONESTY   ·   CLARITY   ·   THE SYSTEM (runs end to end? server off?)   ·   ACCESSIBILITY
 
-Rules: critique the work, not the person. Receive with notes, not defenses.
+## As a product presentation
+Did the presenter say who the app is for?   YES / NO
+Did you see any code?   YES / NO
+Did the presenter state one limit of the app?   YES / NO
+
+Rules: critique the work and not the person. When receiving, write the comments
+down and do not defend the app.

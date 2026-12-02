@@ -2,21 +2,29 @@
 title: "Week 14 — Deployment, Ethics & Final Workshop"
 ---
 
-> Shipping responsibly. The closing module deploys the full client–server application to the web, confronts the ethics of visualization, and gives structured workshop time on the final project.
+> The closing week makes the client and the server run on a machine that is not yours, with deployment to the web as an option, looks at what you owe the people who will believe your charts, including how much of the project an AI tool may do, and sets out the four parts of the final project, due **December 15**.
 
 ## 📖 Background & Motivation
 
-A data-science application that only runs on your laptop isn't finished. This module closes the loop by deploying the complete client–server system — the Streamlit front-end and the model-serving backend — so that anyone with the URL can use it. Deployment surfaces real concerns the local environment hides: configuration and secrets, cold starts and latency, how the client finds the server, and reproducibility so a grader (or a future you) can run it.
+An application that runs only on your own laptop is not finished. This week you make the system you have built since Week 11 run somewhere else. There are two ways to deliver it. **Option 1, required for everyone:** the client and the server run locally, from a fresh clone of your repository, by following your README. **Option 2, optional:** the Streamlit client goes to Streamlit Community Cloud, the model server goes to a host such as Render, and the client finds the server by an address it reads from configuration.
 
-The week also steps back to the ethics of the whole enterprise. Across the term we have seen how easily visualizations mislead — truncated axes, count-vs-rate choropleths, hairball networks, decorative word clouds, overconfident model outputs. Here we make that explicit: distortion and manipulation, the false authority of a polished chart, bias and accessibility, and the special responsibilities of putting a *model's* output in front of users who may over-trust it. The remainder of the session is a workshop: you present prototypes, give and receive structured critique, and leave with a concrete plan to finish the final project.
+Both options expose problems your own laptop hides. Another machine has only the packages you list and only the files in your repository. A host also starts your server with a command you give it once, and a free host puts an idle app to sleep, which makes it slower and less predictable than a laptop. A project that works locally loses nothing by stopping at Option 1.
+
+The week also steps back to ethics. Across the term we have seen how charts mislead: truncated axes, counts drawn as rates, dense networks, word clouds offered as evidence, and a confident label on a prediction that was nearly even. An app that other people use adds a reader you will never meet, who cannot ask what you meant, and it shows a model's opinion with the same polish as a measured fact.
+
+The same question applies to how the project was made. AI tools are allowed on the final project, and excessive use is not. In class we work out where "excessive" begins, and you record your own use in the README.
+
+The last part of the session is a workshop. You present your app in two to three minutes, as you would to a user, and get structured critique. That demo is a first draft of the video you submit.
 
 ---
 
 ## 🔎 Learning Objectives
 
-- Deploy a client–server application (Streamlit + model API) to the web.
-- Manage configuration, reproducibility, and the client–server connection in deployment.
+- Package a client–server application (Streamlit + model API) so that someone else can run it from the repository.
+- Deploy the client and the server to the web (optional), and manage configuration and the connection between them.
 - Critically evaluate visualizations and applications for distortion, bias, and accessibility.
+- Say where AI assistance on a project becomes excessive, and document your own use.
+- Present an application as a product to a non-technical audience, in slides and in a short video.
 - Give and incorporate structured design critique on a project prototype.
 
 ---
@@ -24,13 +32,16 @@ The week also steps back to the ethics of the whole enterprise. Across the term 
 ## 📚 Readings & Resources
 
 - [Streamlit Community Cloud — deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud).
+- [Streamlit Community Cloud — secrets management](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management) — where `API_URL` goes.
 - [FastAPI — deployment](https://fastapi.tiangolo.com/deployment/) — serving the backend.
+- [Render — web services](https://render.com/docs/web-services) — one free host for the server.
 - [Wilke, *Fundamentals*, Ch. on common pitfalls](https://clauswilke.com/dataviz/).
 - [Data Feminism (intro)](https://data-feminism.mitpress.mit.edu/) — power, bias, and visualization ethics.
 
 **Provided Materials:**
 
-- A deployment checklist and the final-project rubric (on Blackboard).
+- [`deploy_demo/`](https://github.com/gaimsds/dataviz/tree/main/dats6401/weekly/week14/deploy_demo) — a client that is ready to deploy, the host settings for the server, and a README written the way yours should be.
+- The deployment checklist and the critique sheet (linked below), and the final-project rubric (on Blackboard).
 
 ---
 
@@ -42,41 +53,48 @@ Make sure your environment includes:
 pip install streamlit fastapi uvicorn requests
 ```
 
-Have a GitHub repo for your app and a free deployment account ready before class.
+Before class, have a GitHub repository for your final project, with the client and the server in separate folders.
+
+If you plan to try Option 2, also have:
+
+- a free [Streamlit Community Cloud](https://share.streamlit.io) account, signed in with GitHub
+- a free [Render](https://render.com) account, or another host that can run `uvicorn`
 
 ---
 
 ## 🧭 Session Outline (2.5 hours)
 
-> Single 2.5-hour block, 6:10-8:40 PM. Lighter lecture, then an extended workshop.
+> Single 2.5-hour block, 6:10-8:40 PM. A lecture, a deployment demo, then the workshop.
 
-### Block 1 — Concepts & Theory (~30 min, PowerPoint)
+### Block 1 — Concepts & Theory (~40 min, slides)
 
-1. Deploying client + server: where each runs, how they connect, secrets/config (14 min)
-2. Visualization ethics: distortion, false authority, bias, accessibility (12 min)
-3. The special case: putting model output in front of users who over-trust it (4 min)
+1. The final project: four things to submit, and who each one is for (5 min)
+2. Delivering the app: the two options, the repository, requirements, the model file, the server address, the README; then hosts and sleeping apps for Option 2 (15 min)
+3. Ethics: selection, scale and decoration; a model's answer in front of a user; accessibility (8 min)
+4. AI use in the final project: where "excessive" begins (8 min)
+5. Presenting the product: the slides and the video (4 min)
 
-### Block 2 — Guided Demonstration (~30 min, live coding)
+### Block 2 — Guided Demonstration (~35 min, live)
 
-1. Deploy the Streamlit client to the web (12 min)
-2. Point the client at a deployed backend; handle the URL/config cleanly (12 min)
-3. An accessibility/honesty pass on a finished app (6 min)
+1. Option 1: clone the demo into an empty folder and run it from its README (8 min)
+2. Option 2: the server on Render, `/health` at its public address; then the client on Community Cloud with `API_URL` in Secrets, waiting for a sleeping server (14 min)
+3. Review the app through the four critique lenses, then run the deployment checklist (13 min)
 
 ### ☕ Break (~15 min)
 
-### Block 3 — Final Project Workshop (~60 min)
+### Block 3 — Final Project Workshop (~45 min)
 
-1. Lightning prototype presentations (2–3 min each) with structured peer critique (42 min)
-2. Instructor office-hour-style circulation for blockers (18 min)
+1. Groups of four: a 2 to 3 minute demo each, presented to a user, then written critique (35 min)
+2. The instructor circulates for problems running or deploying the app (throughout), then cross-group highlights (10 min)
 
 ### Block 4 — Wrap-Up (~15 min)
 
-1. Synthesize critique themes; confirm final deadlines and rubric (9 min)
+1. Themes from the critique; the December 15 deadline and the four parts (9 min)
 2. Course retrospective: what "visualizing complex data" came to mean (6 min)
 
 ---
 
-### Materials: [workshop runsheet](weekly/week14/workshop_runsheet.md) · [deployment checklist](weekly/week14/deployment_checklist.md) · [critique sheet](weekly/week14/critique_sheet.md) · [Block 2 demo guide](weekly/week14/DEMO_GUIDE.html)
+### Materials: [deploy demo folder](https://github.com/gaimsds/dataviz/tree/main/dats6401/weekly/week14/deploy_demo) · [workshop runsheet](weekly/week14/workshop_runsheet.md) · [deployment checklist](weekly/week14/deployment_checklist.md) · [critique sheet](weekly/week14/critique_sheet.md) · [Block 2 demo guide](weekly/week14/DEMO_GUIDE.html)
 
 ---
 
@@ -84,67 +102,151 @@ Have a GitHub repo for your app and a free deployment account ready before class
 
 ## 💻 Notebook / App Snippets
 
-### Configurable server URL (don't hard-code it)
+All of these come from the client in `deploy_demo/client/app.py`.
+
+### The server address comes from configuration
 
 ```python
-# client app.py
-import streamlit as st, requests, os
+import os
+import streamlit as st
 
-API_URL = st.secrets.get("API_URL", os.getenv("API_URL", "http://127.0.0.1:8000"))
+def server_url():
+    if os.getenv("API_URL"):                       # set by the host
+        return os.environ["API_URL"].rstrip("/")
+    try:
+        return st.secrets["API_URL"].rstrip("/")   # Secrets on Community Cloud
+    except (KeyError, FileNotFoundError):
+        return "http://127.0.0.1:8000"             # a server on this machine
 
-r = requests.post(f"{API_URL}/predict", json=payload, timeout=10)
+API_URL = server_url()
 ```
 
-### A minimal deployment checklist (in code form)
+Use this in both options. With no setting, the app uses the local server, which is all Option 1 needs. On Community Cloud, paste `API_URL = "https://your-server.onrender.com"` into the app's Secrets. To point a local app at a deployed server, put the same line in `.streamlit/secrets.toml` and keep that file out of Git.
 
-```text
-[ ] requirements.txt pins all dependencies
-[ ] No secrets in the repo (use st.secrets / env vars)
-[ ] Server has a /health endpoint and starts cleanly
-[ ] Client reads API_URL from config, not hard-coded localhost
-[ ] App handles server-down gracefully
-[ ] README explains how to run client + server
-```
+### Waiting for a server that is asleep (Option 2)
 
-### Accessibility quick checks
+A free Render service sleeps after 15 minutes without requests and takes about a minute to wake. The 5-second timeout from Week 13 would report a working server as down.
 
 ```python
-# Use colorblind-safe palettes; never encode meaning by color alone
-import seaborn as sns
-sns.set_palette("colorblind")
-# Add text/markers in addition to color; label axes; provide alt text in st.image(..., caption=)
+@st.cache_data(ttl=300, show_spinner=False)
+def server_info(url):
+    r = requests.get(f"{url}/health", timeout=90)   # long: it may be asleep
+    r.raise_for_status()
+    return r.json()
+
+try:
+    with st.spinner("Contacting the model server. After a quiet spell "
+                    "it can take about a minute to wake."):
+        server_info(API_URL)
+    result = requests.post(f"{API_URL}/predict", json=flower, timeout=30).json()
+except requests.RequestException:
+    st.error("The model server is not answering. Please try again in a minute.")
+    st.stop()
 ```
+
+The `except` branch is needed in Option 1 too: if the client is started before the server, the user should see one sentence and no traceback.
+
+### The server's start command on a host (Option 2)
+
+```bash
+# Build Command
+pip install -r requirements.txt && python train_model.py
+
+# Start Command
+uvicorn server:app --host 0.0.0.0 --port $PORT
+
+# Environment Variable
+PYTHON_VERSION = 3.12.11
+```
+
+The model is trained on the host, by the pinned scikit-learn that will load it, so `model.joblib` is never committed. `--host 0.0.0.0` accepts requests from other machines, and `$PORT` is the port the host assigns. `PYTHON_VERSION` is the Python you developed with, written in full; without it Render uses its newest Python, which your pinned packages may not support. The demo folder also has a `render.yaml` that sets all of this, so Render can create the service from **New → Blueprint**.
+
+### Data by a path relative to the code
+
+```python
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+@st.cache_data
+def load_sites():
+    return pd.read_csv(DATA / "sites.csv")
+```
+
+GitHub refuses any single file over 100 MB. If your data is larger, commit the script that downloads or builds it, and a small sample the app can run on.
+
+### Saying how sure the model is, in words and in a chart
+
+```python
+top = probabilities.sort_values("probability", ascending=False)
+first, second = top.iloc[0], top.iloc[1]
+
+if first["probability"] - second["probability"] < 0.2:
+    st.subheader(f"Probably {first['species']}, but it is close")
+else:
+    st.subheader(first["species"].capitalize())
+
+bars = alt.Chart(probabilities).mark_bar(color="steelblue").encode(
+    x=alt.X("probability:Q", title="Probability from the model",
+            scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
+    y=alt.Y("species:N", title=None))
+labels = bars.mark_text(align="left", dx=4, color="black").encode(
+    text=alt.Text("probability:Q", format=".0%"))
+st.altair_chart(bars + labels)
+
+st.caption("About this model: a random forest trained on 150 flowers from "
+           "three iris species. It always answers with one of those three.")
+```
+
+The heading carries the conclusion as text, so it does not depend on reading the chart or on telling colors apart.
+
+---
+
+## 🤖 AI Use in the Final Project
+
+You may use AI tools on the final project. Excessive use is not allowed. We discuss where the line is in class, starting from this working definition. AI use is excessive when either of these is true:
+
+- The AI made a decision the project is graded on (the question, the data, the model, the chart, what the app says when the model is unsure), and you accepted it without a reason of your own.
+- You cannot explain what you submitted, whether that is a line of code, a number on a chart, or a sentence in your slides.
+
+| | Reasonable | Excessive |
+|---|---|---|
+| **Code** | Explaining an error; a first draft you then read and change | A whole app you submitted without reading |
+| **Design** | Listing chart options for you to choose from | Choosing the chart, the model or the threshold for you |
+| **Checking** | Suggesting tests you then run | Telling you the output is correct |
+| **Writing** | Tightening text you wrote | Writing limits and findings you did not verify |
+
+Record your use in an **AI use** section of the README: name the tool, say what it did, and say what you did. Three to five lines is enough. Using AI and saying so is within the rules. Presenting AI output as your own work is a violation of the Code of Academic Integrity.
 
 ---
 
 ## 🧪 In-Class Activity (Workshop)
 
-- Present your prototype (2–3 min) and receive structured critique on:
+Give a 2 to 3 minute demo of your app, presented to a user and not to a programmer. Your group writes its critique before anyone speaks, through four lenses in this order:
 
-Accuracy & honesty — does anything mislead?
-
-Clarity & focus — is the main message obvious?
-
-The client–server piece — does it work end-to-end and fail gracefully?
-
-Accessibility — color, labels, alt text.
+1. **Honesty.** Does any chart or number say more than the data does?
+2. **Clarity.** After ten seconds, can you say what the app is for?
+3. **The system.** Does it run end to end? What happens when the server is off?
+4. **Accessibility.** Does anything depend on color alone? Are the controls labeled?
 
 **Critique format**
 
 ```text
-1 thing that works well · 1 thing that's unclear · 1 concrete suggestion
+1 thing that works   ·   1 thing that is unclear   ·   1 concrete suggestion
 ```
 
 ---
 
-## 🏠 Final Project (due April 30)
+## 🏠 Final Project (due December 15)
 
-Deliver the **client–server ML application** described in the syllabus:
+The project is the client and server application described in the syllabus: a FastAPI or Flask endpoint that serves a trained model, and a Streamlit client that sends it input and visualizes what comes back, with at least one ML or NLP visualization and an honest account of how sure the model is.
 
-1. A FastAPI/Flask endpoint serving a trained model (deployed or runnable with clear instructions).
-2. A Streamlit client that consumes the endpoint and visualizes the returned ML/NLP results.
-3. At least one ML/NLP visualization and honest communication of model behavior/uncertainty.
-4. A reproducible code base, deployment instructions, and a short in-class presentation/defense.
+Submit four things on Blackboard.
+
+1. **A GitHub repository** that holds all the data and code. It needs a `requirements.txt` for each piece and a README with six short sections: what the app does, where it runs (locally, plus the address if deployed), what is in the repository, how to run it locally, its limits, and your AI use.
+2. **The working app.** Required (Option 1): the client and the server run locally from a fresh clone, by following your README. Optional (Option 2): deploy the client to Streamlit Community Cloud and the server to a host such as Render, and submit the link. The link has to work for someone who is not signed in as you.
+3. **A slide deck of about 10 slides**: the question and who would use the answer, the data, the model, the app, how well the model works, where it fails, and its limits.
+4. **A short recorded video** in which you present the app as a product to the public or to a stakeholder. Show the app running in a browser, on your laptop or at its public address, and one realistic task from start to finish. Do not show code. Aim for 3 to 5 minutes.
 
 **Rubric:** see the full final-project rubric on Blackboard (clarity, creativity, technical proficiency, adherence to visualization best practices, working end-to-end system).
 
@@ -162,10 +264,13 @@ Deliver the **client–server ML application** described in the syllabus:
 
 Before submitting, make sure:
 
-- Your assignment fulfills all the basic requirements listed above.
-
-- Both client and server are deployed (or runnable from clear instructions) and connect successfully.
-
-- No secrets are committed; the app fails gracefully; visuals are honest and accessible.
+- The repository link opens in a private browser window, and the README commands work in a fresh clone.
+- The server and the client start from the README, and the app makes a prediction.
+- If you deployed it (optional): the app link opens in a private browser window and makes a prediction after the server has woken.
+- No keys, passwords or model files are committed.
+- The app shows a message, and no traceback, when the server is off.
+- The slides include how well the model works, where it fails, and its limits.
+- The video shows the app in use and no code.
+- The README says how you used AI tools.
 
 ---

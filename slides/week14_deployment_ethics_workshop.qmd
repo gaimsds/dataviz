@@ -1,6 +1,6 @@
 ---
 title: "Deployment, Ethics & Final Workshop"
-subtitle: "Week 14 · Shipping responsibly"
+subtitle: "Week 14 · Putting the app in front of people"
 author: "DATS 6401 — Visualization of Complex Data · Junjun Yin"
 format: revealjs
 ---
@@ -9,176 +9,734 @@ format: revealjs
 
 | | | |
 |---|---|---|
-| **Block 1** | Concepts & Theory — *this deck* | ~30 min |
-| **Block 2** | Guided demo: deploy client + server; an honesty pass | ~30 min |
+| **Block 1** | Concepts & Theory — *this deck* | ~40 min |
+| **Block 2** | Guided demo: run from a fresh clone, deploy a client and a server, then review the app | ~35 min |
 | ☕ | Break | ~15 min |
-| **Block 3** | **Final project workshop**: lightning demos + structured critique | ~60 min |
-| **Block 4** | Wrap-up & course retrospective | ~15 min |
+| **Block 3** | **Final project workshop**: short demos and structured critique | ~45 min |
+| **Block 4** | Wrap-up and course retrospective | ~15 min |
 
 ::: {.gw-box}
-**Last session.** Two jobs: get your client–server system **onto the web**, and step back to the responsibility that comes with charts people believe.
+This is the last session. It has three parts: how to make your client and server
+run on a machine that is not yours, what you owe the people who will believe
+your charts, and what to submit for the final project by **December 15**.
 :::
+
+```{python}
+#| echo: false
+#| output: false
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.patches as mp
+
+plt.rcParams.update({"font.size": 12, "axes.titlesize": 13})
+rng = np.random.default_rng(11)
+```
+
+# The final project {background-color="#00223e"}
+
+## What you submit by December 15 {.smaller}
+
+The project is the system you have been building since Week 11: a model behind
+a server, and a Streamlit client that shows what the model says. You submit
+four things.
+
+| | What | What it shows |
+|---|---|---|
+| **1** | A **GitHub repository** with all the data and code | Someone else can run it |
+| **2** | The **working app**: it runs locally from your README. A link to a deployed app is optional | It works on a machine that is not yours |
+| **3** | A **slide deck** of about 10 slides | What you built, for whom, and how well it works |
+| **4** | A **short recorded video** presenting the app | You can present it as a product |
+
+Parts 1 and 2 are the first half of today. Parts 3 and 4 come after the ethics
+section, because they are where you describe your model to people who cannot
+check it.
+
+## Who each part is for {.smaller}
+
+The four parts have different readers, and each reader wants something
+different.
+
+- **The repository** is for someone who will run your code. They need the files,
+  the versions, and the commands, in that order.
+- **The app** is for a user. They will not read anything. They will move a
+  control and look at the result.
+- **The slides** are for someone deciding whether the work is sound. They want
+  the question, the data, the model's accuracy, and its limits.
+- **The video** is for the public or a stakeholder. They want to know what the
+  app does for them. They do not want to see code.
+
+Most problems in final projects come from giving one reader what another reader
+needed, such as a video that scrolls through `app.py`.
 
 # Deployment {background-color="#00223e"}
 
+## Two ways to deliver the app {.smaller}
+
+| | Option 1: local | Option 2: deployed |
+|---|---|---|
+| **Required?** | Yes, for everyone | Optional |
+| **Where it runs** | Client and server on the same laptop, in two terminals | Client on Streamlit Community Cloud, server on a host such as Render |
+| **What I do to grade it** | Clone your repository and type the commands in your README | Open your link, and also run it from the README |
+| **What you submit** | The repository | The repository and the link |
+
+Option 1 is the requirement: the project has to run from a fresh clone, on a
+machine that has none of your files.
+
+Option 2 is worth trying if you have the time. Free hosting is slower and less
+predictable than a laptop, and a project that works locally loses nothing by
+stopping there.
+
+Most of this section applies to both options. Slides marked **Option 2** are
+only for deploying.
+
 ## Two pieces, two homes
 
-Your final project is **two processes** — they deploy separately and find each other by URL:
+Your project is two programs. In Option 2 each one is deployed separately, and
+the client finds the server by its address.
 
 ```{python}
 #| echo: false
 #| fig-align: center
-import matplotlib.pyplot as plt
-import matplotlib.patches as mp
-fig, ax = plt.subplots(figsize=(9.5, 3.4))
+fig, ax = plt.subplots(figsize=(8.2, 2.7))
 ax.add_patch(mp.FancyBboxPatch((0.3, 0.7), 3.4, 1.6, boxstyle="round,pad=0.1", fc="#ebf0f2", ec="#033c5a"))
-ax.text(2.0, 1.7, "Streamlit client", ha="center", fontsize=11, fontweight="bold")
-ax.text(2.0, 1.15, "Streamlit Community Cloud\n(from your GitHub repo)", ha="center", fontsize=9)
+ax.text(2.0, 1.7, "Streamlit client", ha="center", fontsize=15, fontweight="bold")
+ax.text(2.0, 1.1, "Streamlit Community Cloud\nbuilt from your GitHub repo", ha="center", fontsize=12)
 ax.add_patch(mp.FancyBboxPatch((6.1, 0.7), 3.4, 1.6, boxstyle="round,pad=0.1", fc="#033c5a", ec="#033c5a"))
-ax.text(7.8, 1.7, "FastAPI model server", ha="center", fontsize=11, fontweight="bold", color="white")
-ax.text(7.8, 1.15, "any host that runs uvicorn\n(Render / Railway / a VM)", ha="center", fontsize=9, color="white")
+ax.text(7.8, 1.7, "FastAPI model server", ha="center", fontsize=15, fontweight="bold", color="white")
+ax.text(7.8, 1.1, "a host that runs uvicorn\nfor example Render", ha="center", fontsize=12, color="white")
 ax.annotate("", xy=(6.0, 1.5), xytext=(3.8, 1.5), arrowprops=dict(arrowstyle="->", lw=2, color="#d9534f"))
-ax.text(4.9, 1.75, "API_URL (config!)", ha="center", fontsize=10, color="#d9534f")
-ax.set_xlim(0, 9.9); ax.set_ylim(0.3, 2.7); ax.axis("off")
+ax.text(4.9, 1.75, "API_URL", ha="center", fontsize=13, color="#d9534f")
+ax.set_xlim(0, 9.9); ax.set_ylim(0.4, 2.6); ax.axis("off")
 plt.tight_layout(); plt.show()
 ```
 
-The #1 deployment bug in this course's history-to-be: a client hard-coded to `127.0.0.1:8000`. Works on your laptop, dead on the web.
+In Week 13 both ran on your laptop and the address was `127.0.0.1:8000`. That
+address means "this machine", and it is still correct for Option 1. On the web
+the client and the server are on different machines, so a client that still
+asks for `127.0.0.1` finds nothing.
 
-## Configuration, not hard-coding
+## What changes when the app leaves your laptop {.smaller}
 
-```python
-# client: read the server location from config
-API_URL = st.secrets.get("API_URL",
-          os.getenv("API_URL", "http://127.0.0.1:8000"))   # local fallback
+| | On your laptop | On another machine |
+|---|---|---|
+| **Packages** | Whatever you installed over the semester | Only what `requirements.txt` lists |
+| **Files** | Anything on your disk | Only what is in the repository |
+| **The server's address** | `127.0.0.1:8000` | A public URL the host gives you |
+| **Keys and passwords** | In a file on your disk | In the host's settings, never in the repository |
+| **Who starts it** | You, in a terminal | The host, with a command you give it once |
+| **Uptime** | While the terminal is open | Until it has been idle; then it sleeps |
+
+Each row is a way for an app to work for you and fail for everyone else. The
+first two rows apply to Option 1 as well: my laptop has only the packages you
+list and the files in your repository.
+
+## The repository is what gets run {.smaller}
+
+I clone your repository, and a host builds from it. Either way, a file that is
+not in the repository does not exist.
+
+```text
+my-project/
+  client/
+    app.py                 the Streamlit app
+    requirements.txt       what the client needs
+  server/
+    server.py              the FastAPI server
+    train_model.py         builds the model file
+    requirements.txt       what the server needs
+  data/                    the data both pieces read
+  README.md                what it is, where it runs, how to run it
+  .gitignore               keeps secrets and model files out
 ```
 
-- Secrets/keys → `st.secrets` or environment variables — **never the repo**
-- `requirements.txt` pins what both pieces need
-- README says how to run each piece — your grader follows it verbatim
+One repository holds both pieces, in two folders. Each folder has its own
+`requirements.txt`, because the two pieces need different packages.
 
-::: {.gw-box}
-**Reproducibility = someone else can run it.** That someone is me, during grading.
-:::
+## The code: requirements, one file per piece
+
+```text
+# server/requirements.txt
+fastapi==0.121.1
+uvicorn==0.38.0
+scikit-learn==1.8.0
+joblib==1.5.2
+pandas==2.3.2
+```
+
+```text
+# client/requirements.txt
+streamlit==1.51.0
+requests==2.32.5
+pandas==2.3.2
+altair==5.5.0
+```
+
+The client does not list scikit-learn, because the model is on the server. A
+short list also installs faster, which matters each time the app wakes.
+
+`==` pins an exact version. To see the versions you have, run `pip freeze`.
+
+## The model file is built where it runs {.smaller}
+
+A saved model is a pickle, and a pickle loads only under the scikit-learn
+version that wrote it. This was the reason `model.joblib` was not handed out in
+Week 12.
+
+The same rule applies to your project. Do not commit the model file. Commit
+the script that builds it. In Option 1 your README tells me to run it. In
+Option 2 the host runs it.
+
+```text
+# .gitignore
+model.joblib
+.streamlit/secrets.toml
+.env
+__pycache__/
+```
+
+The machine then installs the pinned scikit-learn, trains the model with it,
+and loads the model with it. The version that writes the file is the version
+that reads it.
+
+If training takes more than a few minutes, say so in the README. On a free host
+it will not work at all, so train a smaller model before you try Option 2.
+
+## Option 2: the server's home {.smaller}
+
+On Render, create a **Web Service** from your repository and fill in five
+settings.
+
+| Setting | Value |
+|---|---|
+| Root Directory | `server` |
+| Build Command | `pip install -r requirements.txt && python train_model.py` |
+| Start Command | `uvicorn server:app --host 0.0.0.0 --port $PORT` |
+| Instance Type | Free |
+| Environment Variable | `PYTHON_VERSION` = `3.12.11` |
+
+- `--host 0.0.0.0` accepts requests from other machines. The default,
+  `127.0.0.1`, accepts only requests that start on the same machine, so the
+  server starts without an error and answers nobody.
+- `--port $PORT` uses the port the host assigns.
+- `PYTHON_VERSION` is the Python you developed with (`python --version`),
+  written in full. Without it Render uses its newest Python, which your pinned
+  packages may not support.
+
+When the build finishes, open `https://your-server.onrender.com/health`. If it
+answers, the server is deployed.
+
+## Option 2: the client's home {.smaller}
+
+On Streamlit Community Cloud, at `share.streamlit.io`:
+
+1. Choose **Create app** and pick your repository and branch.
+2. Set the main file path to `client/app.py`.
+3. Open **Advanced settings** and paste one line into **Secrets**:
+
+```toml
+API_URL = "https://your-server.onrender.com"
+```
+
+4. Deploy. The app gets a public address ending in `.streamlit.app`.
+
+The first build takes a few minutes, because Community Cloud installs the
+`requirements.txt` beside the app file. **Manage app**, at the bottom right,
+opens the build log. Read it before deciding the app is stuck.
+
+Every later `git push` redeploys the app. You change the code on your laptop,
+push, and the public app updates within a minute or two.
+
+## The code: the server address comes from configuration
+
+```python
+import os
+import streamlit as st
+
+def server_url():
+    if os.getenv("API_URL"):                   # set by the host
+        return os.environ["API_URL"].rstrip("/")
+    try:
+        return st.secrets["API_URL"].rstrip("/")   # Secrets on the Cloud
+    except (KeyError, FileNotFoundError):
+        return "http://127.0.0.1:8000"         # a server on this machine
+
+API_URL = server_url()
+```
+
+Use this in both options. With no setting, the app uses the local server, which
+is all Option 1 needs. On the Cloud it reads the address you pasted into
+Secrets.
+
+The address is not written in the code, so moving the server to a host changes
+one setting and no code.
+
+## Option 2: free hosts put idle apps to sleep {.smaller}
+
+| Host | Sleeps after | Wakes |
+|---|---|---|
+| Streamlit Community Cloud | 12 hours with no visitors | when someone opens the app |
+| Render free web service | 15 minutes with no requests | on the next request, in about a minute |
+
+The server is the one that matters. Your Week 13 client gave the server 5
+seconds to answer. A sleeping server needs about 60, so the first visitor of
+the day gets an error from an app that is working correctly.
+
+Two things follow.
+
+- The client has to wait longer for the first answer, and tell the user why it
+  is waiting.
+- Before you record your video or send the link to anyone, open the app
+  yourself and wait for it to wake.
+
+## The code: waiting for a sleeping server
+
+```python
+@st.cache_data(ttl=300, show_spinner=False)
+def server_info(url):
+    r = requests.get(f"{url}/health", timeout=90)   # long: it may be asleep
+    r.raise_for_status()
+    return r.json()
+
+try:
+    with st.spinner("Contacting the model server. After a quiet spell "
+                    "it can take about a minute to wake."):
+        server_info(API_URL)
+    result = requests.post(f"{API_URL}/predict", json=flower, timeout=30).json()
+except requests.RequestException:
+    st.error("The model server is not answering. Please try again in a minute.")
+    st.stop()
+```
+
+A successful check is remembered for five minutes, so moving a slider does not
+repeat it. A failed check is not cached, so the next run tries again.
+
+The `except` branch is needed in Option 1 too. If I start your client before
+your server, I should see one sentence and no traceback.
+
+## The data goes in the repository too {.smaller}
+
+The first deliverable is a repository with **all the data and code**. Three
+rules keep that working.
+
+- **Read files by a path relative to the code.** `pd.read_csv("data/sites.csv")`
+  works on any machine. `/Users/you/Desktop/sites.csv` works on one.
+- **GitHub refuses any file over 100 MB.** If your data is larger, commit the
+  script that downloads or builds it, and a small sample that lets the app run.
+- **Load once.** Put the read inside a function with `@st.cache_data`, as in
+  Week 5, so the file is not read again on every slider move.
+
+```python
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+
+@st.cache_data
+def load_sites():
+    return pd.read_csv(DATA / "sites.csv")
+```
+
+`Path(__file__)` is the location of the code file, so the path is correct
+whatever folder the app was started from.
+
+## The README is how your work gets run {.smaller}
+
+I will follow your README exactly as written, on a machine that has none of
+your files. It needs six short sections.
+
+1. **What it does**, in two sentences a non-programmer can follow.
+2. **Where it runs**: locally, and the address of the deployed app if there is
+   one.
+3. **What is in the repository**: one line per folder.
+4. **How to run it locally**: the exact commands, in order, for the server and
+   then the client.
+5. **Limits**: what data the model was trained on, and what it should not be
+   used for.
+6. **AI use**: which tools you used and for what. We come back to this in the
+   AI section.
+
+A way to test it: clone your repository into a new, empty folder, open the
+README, and type only what it says. Whatever you had to add from memory is
+missing from the README.
+
+The Block 2 demo folder has a README written this way.
 
 ## The deployment checklist {.smaller}
 
 ```text
-[ ] requirements.txt pins all dependencies (both pieces)
-[ ] No secrets committed (st.secrets / env vars)
-[ ] Server has /health; starts clean from the README
-[ ] Client reads API_URL from config (not localhost)
-[ ] Client degrades gracefully when the server is down
-[ ] README: how to run, how to test, where it's deployed
+Repository
+[ ] Each piece has a requirements.txt with pinned versions
+[ ] All data the app reads is in the repository, or a script fetches it
+[ ] No keys, passwords or model files are committed
+[ ] The README commands work in a fresh clone
+[ ] The README says how AI tools were used
+
+App
+[ ] The server starts from the README and /health answers
+[ ] The server address comes from API_URL, with a local default
+[ ] With the server off, the client shows a message and no traceback
+
+Option 2 only
+[ ] /health answers at the public address
+[ ] Start command uses --host 0.0.0.0 and --port $PORT; PYTHON_VERSION is set
+[ ] The first request waits for a sleeping server
 ```
 
-We run this list live in Block 2, on a real project.
+In Block 2 we run this list against a project.
 
-# Ethics: charts people believe {background-color="#00223e"}
+# Ethics: charts that people believe {background-color="#00223e"}
 
-## The course's honesty lessons, in one place {.smaller}
+## What the course has already said about honesty {.smaller}
 
-You've met every chart crime already — by modality:
+Each kind of data in this course came with its own ways to mislead.
 
-- **Time** (Wk 4): truncated axes, silent smoothing, dual axes
-- **Maps** (Wk 9): counts as rates, undisclosed classification, area-distorting projections
-- **Networks** (Wk 6): hairballs that perform insight
-- **Text** (Wk 7): word clouds as evidence
-- **Models** (Wk 13): the confident progress bar on a 50/50 prediction
+- **Time series** (Week 4): truncated axes, smoothing that is not stated, two
+  y-axes scaled to make lines agree
+- **Networks** (Week 6): a dense layout that looks like a finding and supports
+  none
+- **Text** (Week 7): a word cloud offered as evidence
+- **Maps** (Week 9): counts drawn as if they were rates, and class breaks that
+  are not disclosed
+- **Models** (Week 13): one confident label for a prediction that was nearly
+  even
 
-The common thread: each one **borrows the authority of data** to say more than the data says.
+In every case the chart says more than the data does, and the reader has no way
+to tell. An app that other people use adds one thing: the reader is now someone you will
+never meet, who cannot ask you what you meant.
 
-## The authority problem
+## Encoding and wording mislead together
 
 ```{python}
 #| echo: false
 #| fig-align: center
-import numpy as np
-rng = np.random.default_rng(11)
 months = np.arange(1, 13)
 vals = 100 + np.cumsum(rng.normal(0.3, 1.2, 12))
-fig, axes = plt.subplots(1, 2, figsize=(10, 2.9))
-axes[0].plot(months, vals, color="#d9534f", lw=2)
-axes[0].set_ylim(vals.min()-0.5, vals.max()+0.5)
-axes[0].set_title("'SURGING' — truncated, no context")
-axes[1].plot(months, vals, color="#033c5a", lw=2)
-axes[1].set_ylim(0, vals.max()*1.15)
-axes[1].set_title("Same data, zero baseline: ~3% drift")
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.0))
+axes[0].plot(months, vals, color="firebrick", lw=2)
+axes[0].set_ylim(vals.min() - 0.5, vals.max() + 0.5)
+axes[0].set_yticks([])
+axes[0].set_title("\"Sales are surging\"")
+axes[1].plot(months, vals, color="steelblue", lw=2)
+axes[1].set_ylim(0, vals.max() * 1.15)
+axes[1].set_ylabel("sales index")
+axes[1].set_title("The same 12 values from a zero baseline")
 for a in axes: a.set_xlabel("month")
 plt.tight_layout(); plt.show()
 ```
 
-A truncated axis on a *line* chart isn't automatically dishonest (Week 2) — the sin here is truncation **plus** an unlabeled axis **plus** the word "surging". Framing and encoding mislead together.
+The two panels plot the same numbers. Over the year the values change by about
+3%.
 
-A polished chart *looks* objective — that's precisely its persuasive power, and your responsibility. Especially when the thing visualized is **a model's opinion** that users will over-trust.
+A line chart does not have to start at zero (Week 2). The left panel misleads
+because three choices point the same way: the axis is cut, the axis has no
+numbers, and the title says "surging".
 
-## Misleading without lying {.smaller}
+## Every number true, and the chart still misleads {.smaller}
 
 ```{python}
 #| echo: false
 #| fig-align: center
 t = np.arange(0, 60)
 series = 100 - 0.55 * t + 6 * np.sin(t / 5.5) + rng.normal(0, 1.1, 60)
-win = slice(28, 43)                      # a window that rises inside a falling record
-fig, axes = plt.subplots(1, 2, figsize=(10, 3.3))
-axes[0].plot(t[win], series[win], color="#d9534f", lw=2)
-axes[0].set_title("The window they showed you: 'recovery'", fontsize=10)
-axes[1].plot(t, series, color="#033c5a", lw=2)
-axes[1].axvspan(t[win][0], t[win][-1], color="#d9534f", alpha=0.15)
-axes[1].set_title("The full record: a steady decline", fontsize=10)
+win = slice(28, 43)
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.0))
+axes[0].plot(t[win], series[win], color="firebrick", lw=2)
+axes[0].set_title("Weeks 28 to 42: \"a recovery\"")
+axes[1].plot(t, series, color="steelblue", lw=2)
+axes[1].axvspan(t[win][0], t[win][-1], color="firebrick", alpha=0.15)
+axes[1].set_title("All 60 weeks, with that window shaded")
 for a in axes: a.set_xlabel("week")
 plt.tight_layout(); plt.show()
 ```
 
-Every number on the left is true. **Selection is an encoding decision** — and an undisclosed one is the easiest way to mislead while staying factually correct.
+Nothing on the left is false. The chart shows 15 of the 60 weeks, and those 15
+rise inside a record that falls.
 
-## Three quiet distortions {.smaller}
+Choosing the window is a design decision in the same way that choosing the axis
+is. The fix is to state it: say which period, subgroup or baseline year you
+chose, and why.
 
-- **Cherry-picking** — the time window, the subgroup, the baseline year. *Disclose the range and why.*
-- **Scale games** — truncated bars, dual axes tuned until two lines "correlate", inconsistent axes across small multiples.
-- **Overdecoration** — 3D perspective, gradients, drop shadows. Decoration adds ink but no information, and 3D actively distorts: near values read larger than far ones.
+## Three distortions that are easy to miss {.smaller}
+
+- **Selection.** The time window, the subgroup, the comparison year. Your app
+  makes this choice every time it applies a default filter. Show the full range
+  first, or say what the default leaves out.
+- **Scale.** Bars that do not start at zero, two y-axes, and small multiples
+  whose panels each have a different axis. In a dashboard, check that charts
+  placed side by side use the same scale when the reader will compare them.
+- **Decoration.** 3D bars, gradients and shadows. They add ink without adding
+  information, and perspective makes near values look larger than far ones.
 
 ::: {.gw-box}
-Test: could you state, in one sentence, a **defensible reason** for every design choice? If not, that choice is decoration or distortion — cut it.
+A test for each design choice in your app: can you give the reason for it in
+one sentence? If the reason is "it looked better", remove it or replace it.
 :::
+
+## A model's answer looks more certain than it is {.smaller}
+
+Your app does something the earlier charts did not. It shows the opinion of a
+model, drawn with the same care as a measured fact. Users tend to believe it
+more than the model's accuracy justifies.
+
+Three things your client should do, all from Week 13:
+
+- **Show the distribution, not only the top label.** A 0.53 and a 0.99 are
+  different answers.
+- **Say in words when the answer is close.** Not every user will read a bar
+  chart.
+- **State the limits on the page.** What the model was trained on, and what
+  kind of input it has never seen. The README is the wrong place for this,
+  because users do not read it.
+
+A model also answers when it should not. The iris model returns one of three
+species for any four numbers, including measurements no flower has.
+
+## The code: showing an answer and its limits
+
+```python
+top = probabilities.sort_values("probability", ascending=False)
+first, second = top.iloc[0], top.iloc[1]
+
+if first["probability"] - second["probability"] < 0.2:
+    st.subheader(f"Probably {first['species']}, but it is close")
+    st.write(f"The model gives {first['species']} {first['probability']:.0%} "
+             f"and {second['species']} {second['probability']:.0%}.")
+else:
+    st.subheader(first["species"].capitalize())
+
+st.altair_chart(bars + labels)        # one bar per class, axis from 0 to 100%
+
+st.caption("About this model: a random forest trained on 150 flowers from "
+           "three iris species. It always answers with one of those three.")
+```
+
+The 0.2 gap is a choice, in the same way the threshold in Week 13 was. Say in
+your slides how you chose yours.
 
 ## Accessibility is part of honesty {.smaller}
 
-A chart that ~5% of your audience cannot decode isn't done:
+About 1 in 12 men and 1 in 200 women have some form of color vision
+deficiency. If the only difference between two categories is red against green,
+those readers get a different chart from the one you drew.
 
-- **Colorblind-safe palettes** (`sns.set_palette("colorblind")`, viridis family)
-- Never meaning by color **alone** — add markers, labels, direct annotation
-- Alt text on images (`st.image(..., caption=...)`); real labels on controls
-- Contrast that survives a projector
+- **Do not carry meaning by color alone.** Add a direct label, a marker shape,
+  or the value as text.
+- **Use a palette built for it.** `sns.set_palette("colorblind")` for
+  categories; `viridis` or `cividis` for a continuous scale.
+- **Label every control and every axis.** A slider labeled "x" is unusable with
+  a screen reader and unclear without one.
+- **Write the conclusion as text.** The app on the previous slide says "it is
+  close" in a heading, so the answer does not depend on the chart at all.
 
-::: {.gw-box}
-Final-project rubric line item — and a Block 3 critique lens.
-:::
-
-## The workshop: how critique works {.smaller}
-
-Block 3: **2–3 minute lightning demo** each, then structured peer critique:
-
-```text
-1 thing that works  ·  1 thing that's unclear  ·  1 concrete suggestion
+```python
+bars = alt.Chart(probabilities).mark_bar(color="steelblue").encode(
+    x=alt.X("probability:Q", title="Probability from the model"),
+    y=alt.Y("species:N", title=None))
+labels = bars.mark_text(align="left", dx=4, color="black").encode(
+    text=alt.Text("probability:Q", format=".0%"))
 ```
 
-Four lenses, in order: **accuracy/honesty → clarity/focus → the client–server loop (does it work? fail gracefully?) → accessibility.**
+# AI use in the final project {background-color="#00223e"}
 
-Critique the work, not the person; receive it with notes, not defenses. You'll use every minute of feedback before the deadline.
+## Allowed, with a limit {.smaller}
+
+You may use AI tools on the final project. Most of you already do, and
+professional developers do too.
+
+Excessive use is not allowed. The rest of this section is about where
+"excessive" begins, because the answer is not a number of prompts or a
+percentage of lines.
+
+This belongs in the ethics section for the same reason the charts do. A
+polished chart can claim more than the data supports. A polished project can
+claim more than its author did or understands. In both cases the reader cannot
+tell from the outside.
+
+Three things the project is graded on are yours to do:
+
+- **The decisions.** Which question, which data, which model, which chart, and
+  what the app says when the model is unsure.
+- **The checking.** Whether the numbers on the page are correct.
+- **The explanation.** Why the app is built the way it is, in your slides and
+  your video.
+
+## Where would you draw the line? {.smaller}
+
+Six students used AI on the final project. Which uses are fine, and which are
+excessive?
+
+1. **Asha** pastes a traceback and asks what it means. She reads the answer and
+   fixes the bug herself.
+2. **Ben** asks for a Streamlit layout with two columns and a sidebar, then
+   changes the controls to fit his data.
+3. **Chen** asks which model to use for her data and uses the one suggested.
+   She cannot say why it is better than the alternatives.
+4. **Dev** asks for "a complete Streamlit app with a FastAPI server for a
+   sentiment model" and deploys what comes back.
+5. **Eli** has AI write the README's Limits section. He has not tested whether
+   those limits are the real ones.
+6. **Fatima** writes her video script herself, then asks AI to shorten it to
+   four minutes.
+
+Take two minutes with a neighbor. For each one, say what the student could and
+could not explain if asked.
+
+## A working definition {.smaller}
+
+AI use is excessive when either of these is true:
+
+- **The AI made a decision the project is graded on**, and you accepted it
+  without a reason of your own.
+- **You cannot explain what you submitted.** That covers a line of code, a
+  number on a chart, and a sentence in your slides.
+
+| | Reasonable | Excessive |
+|---|---|---|
+| **Code** | Explaining an error; a first draft you then read and change | A whole app you submitted without reading |
+| **Design** | Listing chart options for you to choose from | Choosing the chart, the model or the threshold for you |
+| **Checking** | Suggesting tests you then run | Telling you the output is correct |
+| **Writing** | Tightening text you wrote | Writing limits and findings you did not verify |
+
+A practical test: could you rebuild the main part of your app, slowly, with the
+AI turned off? If not, the project shows what the tool can do, and the grade is for what you can do.
+
+## The code: say how you used it
+
+The fourth section of the README was how to run the app, and the fifth was its
+limits. Add a sixth.
+
+```text
+## AI use
+
+- Claude helped me debug a 422 error from /predict and explained
+  what st.cache_data does. I wrote the fix.
+- An AI assistant drafted the layout of the comparison tab. I rewrote
+  the chart code and chose the encodings.
+- The choice of model, the 0.2 threshold for "close" answers, and the
+  Limits section are my own. I tested each limit listed.
+```
+
+Name the tool, say what it did, and say what you did. Three to five lines is
+enough.
+
+Using AI and saying so is within the rules. Presenting AI output as your own
+work is a violation of the Code of Academic Integrity, whatever the amount.
+
+# Presenting the product {background-color="#00223e"}
+
+## The slides: about 10 {.smaller}
+
+The deck is for a reader who wants to judge whether the work is sound. One
+workable order:
+
+| Slide | Content |
+|---|---|
+| 1 | Title, your name, and the repository address |
+| 2 | The question, and who would use the answer |
+| 3 | The data: source, size, one row shown |
+| 4 | The model, and how the client and server divide the work |
+| 5–6 | The app: screenshots of what a user sees and does |
+| 7 | How well the model works: a confusion matrix or an error chart |
+| 8 | Where it fails, and what the app shows when it is unsure |
+| 9 | Limits, and what you would not use it for |
+| 10 | What you would do next |
+
+Slides 7 to 9 are the part that most projects leave out. Without them the deck
+describes only what works, and a reader cannot judge the app.
+
+Use the course's own rules: one message per slide, and every axis labeled.
+
+## The video: present the product, not the code {.smaller}
+
+Record a short video in which you present your app to the public or to a
+stakeholder, as if it were a product they might use. Aim for 3 to 5 minutes.
+
+**Show**
+
+- The app running in a browser, on your laptop or at its public address
+- One realistic task from start to finish: a person with a question, the
+  controls they move, the answer they get
+- A case where the model is unsure, and what the app tells the user
+
+**Leave out**
+
+- The code editor, the terminal, and the repository
+- How you trained the model, beyond one sentence
+- Every feature in turn. Choose the one task that shows why the app is useful.
+
+Say who the app is for in the first 20 seconds. Say what it should not be used
+for before you finish.
+
+## Before you record {.smaller}
+
+- **Start the app first.** Start the server and the client, or wake the deployed
+  app, and make one prediction. Otherwise the video opens on a spinner.
+- **Write the task down.** Three or four steps, with the inputs you will use.
+  Choose inputs whose results you have already seen.
+- **Make the browser readable.** Zoom to 125% or 150%, close other tabs, and
+  hide bookmarks. Record the browser window and not the whole screen.
+- **Speak to the user.** "You choose a neighborhood here" is a product
+  presentation. "Then I call `st.selectbox`" is a code review.
+- **Record it twice.** The second take is shorter and clearer almost every
+  time.
+
+Today's workshop is a rehearsal for this. Your 2 to 3 minute demo in Block 3 is
+a first draft of the video.
+
+# The workshop {background-color="#00223e"}
+
+## How the critique works {.smaller}
+
+In Block 3 you work in groups of four. Each person gives a **2 to 3 minute
+demo** of the app, presented to a user and not to a programmer. The others
+write three things before anyone speaks:
+
+```text
+1 thing that works   ·   1 thing that is unclear   ·   1 concrete suggestion
+```
+
+Look through four lenses, in this order:
+
+1. **Honesty.** Does any chart or number say more than the data does?
+2. **Clarity.** After ten seconds, can you say what the app is for?
+3. **The system.** Does it run end to end? What happens when the server is off?
+4. **Accessibility.** Does anything depend on color alone? Are controls labeled?
+
+Critique the work and not the person. When it is your turn to receive, write
+the comments down and do not defend the app. You have until December 15 to use
+them.
 
 ## Discussion {.gw-discussion}
 
-**1.** Your model is 70% accurate but your app's polish makes it *feel* authoritative. What design choices would honestly communicate "useful but fallible"?
+**1.** Your model is right 70% of the time, and your app looks finished and
+professional. What would you put on the page so that a user treats it as
+useful and fallible?
 
-**2.** What did "visualizing complex data" turn out to mean — what would you tell yourself in Week 1?
+**2.** Your video is for a stakeholder who will not see the code. What is the
+one limit of your app that they most need to hear?
+
+**3.** A classmate's app works and they cannot explain how the server gets its
+model. Is that excessive AI use, or ordinary inexperience? How would you tell?
+
+**4.** What did "visualizing complex data" turn out to mean? What would you tell
+yourself in Week 1?
 
 ## After today {.smaller}
 
-- **Final project due April 30**: deployed client–server ML app, reproducible repo, deployment instructions, in-class defense
-- The deployment checklist + full rubric are on Blackboard
-- Office hours run through finals week — bring blockers early, not the night before
+**Due December 15**, submitted on Blackboard:
 
-**Readings:** Streamlit Cloud deploy docs · FastAPI deployment guide · Data Feminism (intro)
+1. The link to your **GitHub repository**, with all data and code and a README,
+   including its AI use section
+2. The **working app**: it runs locally from the README. If you deployed it,
+   add the link
+3. Your **slides**, about 10
+4. Your **recorded video** presenting the app
 
-It has been a genuine pleasure. Go ship something honest. 🎓
+Before you submit, clone your repository into an empty folder and follow your
+own README. Open the repository link, and the app link if you have one, in a
+private browser window.
+
+Office hours continue until the deadline. If you try Option 2, start early:
+deployment problems take longer to fix than they look.
+
+**Readings:** Streamlit Community Cloud deployment guide · FastAPI deployment
+guide · Render documentation on web services · *Data Feminism*, introduction

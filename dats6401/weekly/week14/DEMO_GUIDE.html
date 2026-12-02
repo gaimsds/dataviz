@@ -187,39 +187,97 @@
 </head>
 <body>
 <p class="back"><a href="../../week_14_deployment_ethics_workshop.html">&larr; Back to the Week 14 page</a></p>
-<h1 id="week-14--block-2-demo-guide-25-min-deploy--honesty-pass">Week 14
-— Block 2 Demo Guide (~25 min): Deploy + Honesty Pass</h1>
-<p>Pre-class: pick ONE volunteer final project (arranged beforehand)
-with repo access, or use your own Weeks 12-13 reference system.</p>
-<h2 id="part-1-15-min--deploy-the-two-pieces-live">Part 1 (~15 min) —
-deploy the two pieces, live</h2>
+<h1 id="week-14--block-2-demo-guide-35-min-run-deploy-then-review">Week
+14 — Block 2 Demo Guide (~35 min): run, deploy, then review</h1>
+<p>The demo uses the Week 13 system: the iris model server from Week 12
+and a Streamlit client. The files are in <code>deploy_demo/</code>. Part
+0 is Option 1, which every project has to pass. Parts 1 and 2 are Option
+2, which is optional for students.</p>
+<h2 id="before-class">Before class</h2>
 <ol type="1">
-<li>Server -&gt; Render/Railway (or show the already-deployed one): walk
-the service config, env vars, the /health check returning 200 from the
-public URL.</li>
-<li>Client -&gt; share.streamlit.io: New app -&gt; repo -&gt; add
-API_URL in Settings/Secrets. NARRATE THE #1 BUG: localhost hard-coding.
-Show the st.secrets.get(...) fallback line.</li>
-<li>Open the public client. Make a live prediction. Then PAUSE the
-server in the host dashboard and reload the client -&gt; the graceful
-st.error path, on the open web.</li>
+<li>Put <code>deploy_demo/</code> in a GitHub repository of its own,
+with the three Week 12 files copied into <code>server/</code> as
+<code>server/README.md</code> describes.</li>
+<li>Deploy both pieces once, so that accounts, permissions and build
+times are known. Then delete the Streamlit app, so that step can be done
+live. Keep the Render service.</li>
+<li>Ten minutes before class, open the server's <code>/health</code>
+address. A free Render service sleeps after 15 minutes without requests,
+so it will be asleep again by Part 2. That is intended.</li>
 </ol>
-<h2 id="part-2-10-min--the-honesty-pass-on-the-deployed-app">Part 2 (~10
-min) — the honesty pass, on the deployed app</h2>
-<p>Walk the four critique lenses against the live app, thinking
-aloud:</p>
+<h2 id="part-0-8-min-run-it-from-a-fresh-clone">Part 0 (~8 min): run it
+from a fresh clone</h2>
 <ol type="1">
-<li>Accuracy/honesty: axis games? counts-as-rates? a confident progress
-bar?</li>
-<li>Clarity: the 10-second test — what's the main message?</li>
-<li>The loop: /health green? failure graceful? /model-info present?</li>
-<li>Accessibility: palette colorblind-safe? meaning by color alone
-anywhere?</li>
+<li>Clone the repository into a new, empty folder. Open its README.</li>
+<li>Type only what the README says: install,
+<code>python train_model.py</code>, start the server in one terminal,
+start the client in another.</li>
+<li>Stop the server with Ctrl+C and reload the client. It shows one
+sentence and no traceback. Start the server again.</li>
+<li>Say that this is the requirement, and that it is how the projects
+are graded.</li>
 </ol>
-<p>Then run <code>deployment_checklist.md</code> against it line by
-line. Two boxes will fail — they always do. That's the point: checklists
-beat memory.</p>
-<p>Hand out / point to: deployment_checklist.md, critique_sheet.md.
-Block 3 runs per workshop_runsheet.md.</p>
+<h2 id="part-1-7-min-the-server-on-render">Part 1 (~7 min): the server
+on Render</h2>
+<ol type="1">
+<li>Show the repository: two folders, two <code>requirements.txt</code>
+files, no <code>model.joblib</code>.</li>
+<li>In the Render dashboard, open the service settings and read the five
+values aloud: Root Directory <code>server</code>, the build command that
+runs <code>train_model.py</code>, the start command, Instance Type Free,
+and the <code>PYTHON_VERSION</code> environment variable. They match
+<code>render.yaml</code>.</li>
+<li>Point at <code>--host 0.0.0.0</code> and <code>--port $PORT</code>.
+Ask what happens with the Week 12 command unchanged. (The server starts
+and answers nobody.)</li>
+<li>Open <code>https://&lt;server&gt;.onrender.com/health</code>, then
+<code>/docs</code>. Make one <code>/predict</code> call from
+<code>/docs</code>.</li>
+</ol>
+<h2 id="part-2-7-min-the-client-on-community-cloud">Part 2 (~7 min): the
+client on Community Cloud</h2>
+<ol type="1">
+<li>At <code>share.streamlit.io</code>, choose Create app. Pick the
+repository, set the main file path to <code>client/app.py</code>. The
+first build takes a few minutes; open Manage app to show the build log
+while it runs.</li>
+<li>Deploy <strong>without</strong> setting <code>API_URL</code>. The
+app comes up and reports that the server is not answering, with the
+address <code>http://127.0.0.1:8000</code> in the caption. Ask the class
+why.</li>
+<li>Open App settings, then Secrets, and add
+<code>API_URL = "https://&lt;server&gt;.onrender.com"</code>. Save. The
+app restarts.</li>
+<li>The server has been idle since Part 1 or longer. Watch the spinner
+while it wakes. Say how long it took.</li>
+<li>Set the sliders to 6.0, 2.7, 5.0, 1.7. The app says the answer is
+close: virginica 53%, versicolor 47%.</li>
+<li>In the Render dashboard, suspend the service. Reload the client. It
+shows one sentence and no traceback. Resume the service.</li>
+</ol>
+<h2 id="part-3-13-min-review-the-deployed-app">Part 3 (~13 min): review
+the deployed app</h2>
+<p>Walk the four critique lenses aloud, on the public app.</p>
+<ol type="1">
+<li><strong>Honesty.</strong> The bar axis runs from 0 to 100%. The
+heading says "it is close" when it is. The caption states what the model
+was trained on.</li>
+<li><strong>Clarity.</strong> After ten seconds, what is the app
+for?</li>
+<li><strong>The system.</strong> <code>/health</code> answers, the
+client waits for a sleeping server, and a stopped server produces a
+message.</li>
+<li><strong>Accessibility.</strong> One bar color, values written as
+text, every control labeled.</li>
+</ol>
+<p>Then run <code>deployment_checklist.md</code> against the repository,
+line by line. Leave one box failing on purpose so the class finds it. A
+good one: the README has no AI use section yet.</p>
+<p>Close by opening the README and reading its six section headings.
+That is the shape of the README the final project needs.</p>
+<h2 id="hand-out">Hand out</h2>
+<p><code>deployment_checklist.md</code> and
+<code>critique_sheet.md</code>. Block 3 runs from
+<code>workshop_runsheet.md</code>.</p>
 </body>
 </html>
