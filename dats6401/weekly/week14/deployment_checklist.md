@@ -37,6 +37,7 @@ repository and the running app, not from memory.
 - [ ] `PYTHON_VERSION` in `render.yaml` is the version you developed with
 - [ ] `API_URL` is set in the Streamlit app's Secrets
 - [ ] The first request waits for a sleeping server and tells the user why
+- [ ] The model is small enough for a free host (512 MB of memory, a tenth of a CPU); a large model stays on Option 1
 - [ ] The app link opens in a private browser window
 
 ## Submission

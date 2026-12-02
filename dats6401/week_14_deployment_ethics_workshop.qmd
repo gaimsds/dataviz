@@ -175,6 +175,8 @@ The model is trained on the host, by the pinned scikit-learn that will load it, 
 6. Click **Deploy Blueprint** and wait a few minutes for the status to show **Live**.
 7. Open `https://your-server.onrender.com/health`. If it answers, copy the address: it is the `API_URL` the client needs.
 
+A free Render instance has 512 MB of memory and a tenth of a CPU. That is enough for a conventional scikit-learn model: the iris server answers in about 0.3 seconds once it is awake. It is not enough for a large model. In our test, a server holding a Hugging Face language model took 3 seconds for one short review, against 0.03 seconds on a laptop, and crashed when sent 16 long reviews in one request. If your model is a neural network or a pretrained language or vision model, use Option 1 and run the server locally.
+
 ### Data by a path relative to the code
 
 ```python

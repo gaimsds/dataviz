@@ -321,6 +321,29 @@ Two things follow.
 - Before you record your video or send the link to anyone, open the app
   yourself and wait for it to wake.
 
+## Option 2: what a free host can run {.smaller}
+
+A free Render instance has **512 MB of memory** and **a tenth of a CPU**. Whether
+that is enough depends on your model.
+
+| Model on the server | On a laptop | On Render, free |
+|---|---|---|
+| Random forest on iris (scikit-learn) | 0.004 seconds | about 0.3 seconds |
+| DistilBERT sentiment model, one short review | 0.03 seconds | 3 seconds |
+| The same model, 16 long reviews in one request | it answered | the server crashed |
+
+We measured these on our own test services. After the crash the server
+restarted by itself, and answered nothing for about 80 seconds.
+
+- **A conventional scikit-learn model is fine**: a random forest, logistic
+  regression, gradient boosting, a TF-IDF pipeline.
+- **A large model is not**: a neural network in PyTorch or TensorFlow, or a
+  pretrained language or vision model from Hugging Face. The packages alone are
+  larger than the memory.
+
+If your model is large, use Option 1 and run the server locally. That is a full
+submission, and your video will show the app at its real speed.
+
 ## The code: waiting for a sleeping server
 
 ```python
@@ -412,6 +435,7 @@ Option 2 only
 [ ] /health answers at the public address
 [ ] Start command uses --host 0.0.0.0 and --port $PORT; PYTHON_VERSION is set
 [ ] The first request waits for a sleeping server
+[ ] The model is small enough for a free host (512 MB of memory)
 ```
 
 In Block 2 we run this list against a project.
