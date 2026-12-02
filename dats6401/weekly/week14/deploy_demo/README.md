@@ -67,11 +67,12 @@ Set `API_URL` in one of two ways. Neither puts the address in the code.
 - On Streamlit Community Cloud: open the app's settings, choose Secrets, and
   add `API_URL = "https://your-server-name.onrender.com"`.
 
-The pinned packages in `client/requirements.txt` install on Python 3.12, 3.13
-and 3.14. If you change the pins and the Community Cloud build fails with
-"Failed building wheel", a package has no ready-made version for the Cloud's
-Python: pin a newer release, or create the app again and choose your own Python
-version under Advanced settings.
+The pinned packages in `client/requirements.txt` were tested on Python 3.12 and
+3.14. If you change the pins and the Community Cloud build fails with "Failed
+building wheel", or the app stops with a `TypeError` inside a package, the
+Cloud's Python is newer than a pinned package supports: pin a newer release, or
+create the app again and choose your own Python version under Advanced
+settings.
 
 ## Check that it works
 

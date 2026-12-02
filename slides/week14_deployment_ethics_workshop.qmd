@@ -168,7 +168,7 @@ pandas==2.3.2
 streamlit==1.52.2
 requests==2.32.5
 pandas==2.3.3
-altair==5.5.0
+altair==6.3.0
 ```
 
 The client does not list scikit-learn, because the model is on the server. A
@@ -270,10 +270,10 @@ The first build takes a few minutes, because Community Cloud installs the
 `requirements.txt` beside the app file. **Manage app**, at the bottom right,
 opens the build log.
 
-A build that fails or never finishes usually means the Cloud's Python is newer
-than your pinned packages support. Our test failed with "Failed building wheel
-for pyarrow" under `streamlit==1.51.0` and built with `streamlit==1.52.2`. Pin
-a newer release, or create the app again with your own Python version.
+If the build fails, or the app starts with a `TypeError` inside a package, the
+Cloud's Python is newer than your pinned packages support. Our test app, pinned
+for Python 3.12, failed three times on the Cloud's Python 3.14. Choosing your
+own Python version in step 3 avoids this. Otherwise, pin newer releases.
 
 Every later `git push` redeploys the app. You change the code on your laptop,
 push, and the public app updates within a minute or two.
